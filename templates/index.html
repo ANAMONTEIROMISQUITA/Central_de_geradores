@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block conteudo %}
+<header class="topo">
+  <h1 class="ransom" data-ransom="Central de Geradores"></h1>
+  <p class="recado">diga o que você quer gerar</p>
+</header>
+
+<nav class="grade" aria-label="Geradores">
+  {% for slug, g in geradores.items() %}
+  <a class="carta" href="{{ url_for('pagina_gerador', slug=slug) }}" style="--cor: {{ g.cor }}; --giro: {{ [-2, 1.5, -1, 2, -1.5, 1, -2.5, 1.8][loop.index0 % 8] }}deg">
+    <div class="painel t-{{ g.textura }}">
+      <span class="icone" aria-hidden="true">{{ g.icone }}</span>
+      <span class="ransom ransom-card" data-ransom="{{ g.nome }}" aria-label="{{ g.nome }}"></span>
+    </div>
+    <p class="descricao">{{ g.desc }}</p>
+  </a>
+  {% endfor %}
+</nav>
+{% endblock %}

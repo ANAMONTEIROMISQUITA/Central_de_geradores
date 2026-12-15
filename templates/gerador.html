@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+{% block titulo %}{{ g.nome }} · Central de Geradores{% endblock %}
+{% block conteudo %}
+<a class="voltar" href="{{ url_for('index') }}">Voltar para a central</a>
+
+<header class="topo topo-interno">
+  <h1 class="ransom" data-ransom="{{ g.nome }}"></h1>
+  <p class="recado">{{ g.desc }}</p>
+</header>
+
+<section class="folha" aria-label="Opções">
+  <form id="form" data-slug="{{ slug }}" autocomplete="off">
+    <div class="campos">
+      {% for c in g.campos %}
+        {% if c.tipo == 'checkbox' %}
+        <div class="campo campo-check">
+          <label class="check">
+            <input type="checkbox" name="{{ c.nome }}" {{ 'checked' if c.padrao }}>
+            <span>{{ c.rotulo }}</span>
+          </label>
+        </div>
+        {% elif c.tipo == 'select' %}
+        <div class="campo">
+          <label for="f-{{ c.nome }}">{{ c.rotulo }}</label>
+          <select id="f-{{ c.nome }}" name="{{ c.nome }}">
+            {% for valor, texto in c.opcoes %}
+            <option value="{{ valor }}" {{ 'selected' if valor == c.padrao }}>{{ texto }}</option>
+            {% endfor %}
+          </select>
+        </div>
+        {% else %}
+        <div class="campo">
+          <label for="f-{{ c.nome }}">{{ c.rotulo }}</label>
+          <input id="f-{{ c.nome }}" name="{{ c.nome }}" type="{{ c.tipo }}" value="{{ c.padrao }}"
+                 {% if c.min is defined %}min="{{ c.min }}" max="{{ c.max }}"{% endif %}>
+        </div>
+        {% endif %}
+      {% endfor %}
+    </div>
+    <button class="botao" type="submit">Gerar</button>
+  </form>
+</section>
+
+<section class="resultado" style="--cor: {{ g.cor }}" aria-label="Resultados">
+  <div class="painel t-{{ g.textura }}">
+    <div class="resultado-topo">
+      <span class="ransom ransom-card" data-ransom="Resultado" aria-label="Resultado"></span>
+      <button class="botao botao-menor" id="copiar-tudo" type="button" hidden>Copiar tudo</button>
+    </div>
+    <p class="aviso" id="aviso" role="alert" hidden></p>
+    <ul class="lista" id="lista" aria-live="polite">
+      <li class="vazio">Escolha as opções e clique em Gerar.</li>
+    </ul>
+  </div>
+</section>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/gerador.js') }}"></script>{% endblock %}

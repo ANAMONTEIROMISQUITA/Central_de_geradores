@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block titulo %}Central de Geradores{% endblock %}</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Abril+Fatface&family=Alfa+Slab+One&family=Anton&family=Bungee&family=Courier+Prime:wght@400;700&family=Karla:wght@400;600;700&family=Playfair+Display:ital,wght@1,900&family=Rubik+Mono+One&family=Special+Elite&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+  <main class="pagina">
+    {% block conteudo %}{% endblock %}
+    <p class="rodape">Dados fictícios, feitos para testes e desenvolvimento.</p>
+  </main>
+  <script src="{{ url_for('static', filename='js/ransom.js') }}"></script>
+  {% block scripts %}{% endblock %}
+</body>
+</html>
